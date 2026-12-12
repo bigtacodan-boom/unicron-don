@@ -17,8 +17,8 @@ Central state documentation. This file records what exists, what was verified an
 | `HEAD` | `a08fd6f7105e049b4aaad04993b468550e4e9d53` | `git rev-parse HEAD` |
 | Remote `main` | same SHA as `HEAD` (level) | `git ls-remote origin refs/heads/main` |
 | Commits | 6 (`4ceed45` → `a08fd6f`) | `git log --oneline` |
-| Working tree | **dirty**: 5 modified, 11 new (registry loader, research generator, documents) | `git status --short` |
-| Uncommitted | loader (`src/loader.ts`, `src/factories.ts`, `scripts/load-registry.ts`); research (`src/research.ts`, `src/adapters/research.ts`, `scripts/research-report.ts`, `registry/entries/github-research.json`, `test/research-harness.ts`, `test/research.test.ts`); documents (`docs/`) | `git status --short` |
+| Working tree | **clean** at `3520d32` on `main` | `git status --short` |
+| Delivered in `3520d32` | loader (`src/loader.ts`, `src/factories.ts`, `scripts/load-registry.ts`); research (`src/research.ts`, `src/adapters/research.ts`, `scripts/research-report.ts`, `registry/entries/github-research.json`, `test/research-harness.ts`, `test/research.test.ts`); four documents (`docs/`) | `git show --stat 3520d32` |
 | Languages | TypeScript (ESM), YAML (CI) | `package.json`, `tsconfig.json`, `.github/workflows/*` |
 | Runtime | Node.js; `engines: >=20.6`; CI pins 22; local 26.13.0 | `package.json`, `ci.yml` |
 | Application UI | **none** — no framework, no HTML, no dev server | repository tree |
@@ -74,9 +74,9 @@ Everything in this table was executed or read in this session. Nothing here is a
 | Research report (live, unauthenticated) | `npm run research -- bigtacodan-boom unicron-don` | **exit 0** — real GitHub data at revision `a08fd6f`, 10 of 23 files read, verdict `adapt`, confidence `medium`, 18 unresolved questions, 169 lines of markdown |
 | Lint | — | not configured |
 | Live smoke | `npm run smoke:live` | **never succeeded**; last attempt refused by GitHub's unauthenticated rate limit (no token in this environment) |
-| CI | Actions run #3 (`a08fd6f`) | **Success**, 11s, no error annotations (one Node-20 actions deprecation warning) |
+| CI | Actions run #4 (`3520d32`, `main`) | **Success** (run 48906630132) |
 
-Documentation added in this session, with **no code change**: `docs/PROJECT_STATE.md`, `docs/IMPLEMENTATION_CHECKLIST.md`, `docs/PRODUCT_ARCHITECTURE.md`, `docs/HEADQUARTERS_BINDING.md`.
+Documents added: `docs/PROJECT_STATE.md`, `docs/IMPLEMENTATION_CHECKLIST.md`, `docs/PRODUCT_ARCHITECTURE.md`, `docs/HEADQUARTERS_BINDING.md`.
 
 ---
 

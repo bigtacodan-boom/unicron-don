@@ -2,8 +2,8 @@
 
 Traceable inventory of the full vision, derived from `MASTER_ENGINEERING_SPEC.md` (§) and the Construction Contract Pack windows (W00–W15). Every item has a stable identifier and a status; nothing is marked `DONE` without a file or command that proves it.
 
-- **Recorded at:** commit `a08fd6f` plus the uncommitted registry-loader and research-generator work
-- **Last verified:** 2026-12-12 — `npm run build` exit 0, `npm run typecheck` exit 0, `npm test` 61/61, `npm run registry:load` 2 loaded / 0 refused, fixture report and a live unauthenticated report produced (12 sections + final, 18 unknowns)
+- **Recorded at:** commit `3520d32` on `main`
+- **Last verified:** 2026-12-12 — `npm run build` exit 0, `npm run typecheck` exit 0, `npm test` 61/61, `npm run registry:load` 2 loaded / 0 refused, fixture report and a live unauthenticated report produced (12 sections + final, 18 unknowns), CI run #4 Success
 
 ## Status legend
 
@@ -32,7 +32,7 @@ Traceable inventory of the full vision, derived from `MASTER_ENGINEERING_SPEC.md
 | OPS-007 | Lint and format gate | `MISSING` | No `lint` script, no eslint/prettier config |
 | OPS-008 | Node version matrix in CI | `MISSING` | `engines >=20.6`, CI pins 22 only; a real defect was version-sensitive |
 | OPS-009 | Coverage measurement | `MISSING` | — |
-| OPS-010 | Commit pending work | `PARTIAL` | Verified locally; loader, research generator and documents are uncommitted |
+| OPS-010 | Commit and push the delivered work | `DONE` | Commit `3520d32` on `main`; CI run #4 Success |
 
 ## CORE — Engineering spine already built (W00, §5.2, §14 Phase 1)
 
@@ -267,15 +267,15 @@ Counted mechanically from the status column: **160 tracked requirements**.
 
 | Status | Count |
 |---|---|
-| `DONE` | 27 |
+| `DONE` | 28 |
 | `SPECIFIED` | 4 |
-| `PARTIAL` | 16 |
+| `PARTIAL` | 15 |
 | `MISSING` | 112 |
 | `BLOCKED` | 1 — CON-006 (the supplied contract pack ends mid-Window 15) |
 
 Window 01 changed six rows: VIS-001, VIS-006 and VIS-007 became `DONE` (product definition, visual specification, navigation map and screen inventory); VIS-002 to VIS-005 became `SPECIFIED` (navigation, command center, headquarters model, binding contract defined but not built). VIS-010 remains `MISSING` because it cannot start until a front-end stack is chosen — that decision gates the rest of the rendering work.
 
-The verified core is the connector/registry spine plus its proofs and CI. Of the 27 `DONE` rows, 23 are OPS/CORE engineering requirements, one is the vacuous UI-preservation item, three are the Window 01 documentation deliverables, and one is the §9 report generator. The generator produces the twelve sectioned deliverables and the final report, with a recorded proof as the registry's second capability. Everything from the workforce, workflow, revenue, finance and security-scanning windows remains absent, and the two prerequisites for those windows — an execution engine and a front-end stack — are still not chosen.
+The verified core is the connector/registry spine plus its proofs and CI. Of the 28 `DONE` rows, 24 are OPS/CORE engineering requirements (including the commit and push), one is the vacuous UI-preservation item, three are the Window 01 documentation deliverables, and one is the §9 report generator. The generator produces the twelve sectioned deliverables and the final report, with a recorded proof as the registry's second capability. Everything from the workforce, workflow, revenue, finance and security-scanning windows remains absent, and the two prerequisites for those windows — an execution engine and a front-end stack — are still not chosen.
 
 ## How to keep this honest
 
