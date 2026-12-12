@@ -40,6 +40,43 @@ export {
 } from './adapters/github.js';
 
 export {
+  loadRegistryEntries,
+  defaultEntryDirectory,
+  type ConnectorFactory,
+  type LoadedEntry,
+  type RefusedEntry,
+  type RegistryLoadOptions,
+  type RegistryLoadResult,
+} from './loader.js';
+
+export {
+  RepositoryResearchConnector,
+  buildInventory,
+  type RepositoryResearchOptions,
+  type ResearchInventory,
+} from './adapters/research.js';
+
+export {
+  RESEARCH_CAPABILITY_ID,
+  RESEARCH_CONNECTOR_VERSION,
+  buildResearchReport,
+  chooseConfidence,
+  chooseVerdict,
+  planFileReads,
+  renderResearchReport,
+  type ReadFile,
+  type ResearchConfidence,
+  type ResearchInput,
+  type ResearchReport,
+  type ResearchSection,
+  type ResearchSubject,
+  type ResearchVerdict,
+  type TreeFile,
+} from './research.js';
+
+export { builtInConnectorFactories } from './factories.js';
+
+export {
   buildConformanceChecks,
   runConformance,
   type ConformanceCase,

@@ -1,0 +1,69 @@
+{
+  "capabilityId": "repository-research",
+  "providerId": "github",
+  "connectorVersion": "0.1.0",
+  "operations": [
+    "research.report",
+    "research.inventory"
+  ],
+  "permissions": [
+    "read-only-access",
+    "network-access"
+  ],
+  "contractTest": "test/research.test.ts",
+  "evidence": {
+    "sourceUrl": "https://docs.github.com/en/rest",
+    "retrievedAt": "2026-12-12T00:00:00.000Z",
+    "revision": "2022-11-28",
+    "sourceVerified": false,
+    "note": "The analysis is derived only from metadata, tree entries and file texts returned by the GitHub adapter. Response shapes follow the GitHub REST documentation for API version 2022-11-28 and are replayed as synthetic fixtures. No live authenticated report has been produced: GITHUB_TOKEN is absent in this environment, and no provider call is made by the test suite."
+  },
+  "scan": {
+    "verdict": "pass",
+    "ruleSetVersion": "authored-code/1",
+    "trustTier": "tier-0-authored",
+    "evidenceRefs": [
+      "src/research.ts",
+      "src/adapters/research.ts",
+      "test/research.test.ts"
+    ]
+  },
+  "conformance": {
+    "capabilityId": "repository-research",
+    "providerId": "github",
+    "connectorVersion": "0.1.0",
+    "contractVersion": "1.0.0",
+    "ranAt": "2026-12-12T00:30:43.123Z",
+    "checks": [
+      {
+        "name": "descriptor declares every field of the connector contract (§5.2)",
+        "passed": true
+      },
+      {
+        "name": "operations are unique, complete, and require only declared permissions",
+        "passed": true
+      },
+      {
+        "name": "healthCheck reports a well-formed status",
+        "passed": true
+      },
+      {
+        "name": "operation research.report succeeds with contract-conforming output",
+        "passed": true
+      },
+      {
+        "name": "operation research.inventory succeeds with contract-conforming output",
+        "passed": true
+      },
+      {
+        "name": "invalid input is rejected with a declared code before the provider is called",
+        "passed": true
+      },
+      {
+        "name": "operations are blocked when their permissions are not granted (§10.7)",
+        "passed": true
+      }
+    ],
+    "passed": true
+  }
+}

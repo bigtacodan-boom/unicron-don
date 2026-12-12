@@ -42,7 +42,7 @@
     "providerId": "github",
     "connectorVersion": "0.1.0",
     "contractVersion": "1.0.0",
-    "ranAt": "2026-11-16T13:24:16.519Z",
+    "ranAt": "2026-12-12T00:30:43.112Z",
     "checks": [
       {
         "name": "descriptor declares every field of the connector contract (§5.2)",

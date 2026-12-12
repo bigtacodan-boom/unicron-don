@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Phase 1 capability spine: universal connector contract, GitHub adapter, capability registry, conformance suite.",
+  "description": "Phase 1 capability spine: universal connector contract, GitHub adapter, capability registry, conformance suite, repository research report.",
   "engines": {
     "node": ">=20.6"
   },
@@ -12,7 +12,9 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "node --import tsx --test test/*.test.ts",
     "smoke:live": "node --import tsx scripts/live-smoke.ts",
-    "record:conformance": "node --import tsx scripts/record-conformance.ts"
+    "record:conformance": "node --import tsx scripts/record-conformance.ts",
+    "registry:load": "node --import tsx scripts/load-registry.ts",
+    "research": "node --import tsx scripts/research-report.ts"
   },
   "devDependencies": {
     "@types/node": "^22.10.2",

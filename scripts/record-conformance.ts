@@ -12,42 +12,60 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { runConformance } from '../src/conformance.js';
+import { runConformance, type ConformanceHarness } from '../src/conformance.js';
 import { buildGitHubHarness } from '../test/github-harness.js';
+import { buildResearchHarness } from '../test/research-harness.js';
 
-const ENTRY = fileURLToPath(new URL('../registry/entries/github-repository.json', import.meta.url));
+/** Every registered capability, with the harness that proves it. */
+const TARGETS: readonly { entry: string; harness: () => ConformanceHarness }[] = [
+  {
+    entry: fileURLToPath(new URL('../registry/entries/github-repository.json', import.meta.url)),
+    harness: () => buildGitHubHarness().harness,
+  },
+  {
+    entry: fileURLToPath(new URL('../registry/entries/github-research.json', import.meta.url)),
+    harness: () => buildResearchHarness().harness,
+  },
+];
 
 async function main(): Promise<number> {
-  const { harness } = buildGitHubHarness();
-  const proof = await runConformance(harness);
-
-  console.log(`checks run: ${proof.checks.length}`);
-  if (!proof.passed) {
-    console.error('the suite did not pass; refusing to record a proof:');
-    for (const check of proof.checks.filter((result) => !result.passed)) {
-      console.error(`  - ${check.name}: ${check.detail ?? 'no detail'}`);
+  // Prove everything before writing anything, so a partial pass cannot leave
+  // two entries stamped from different runs.
+  const proofs = [];
+  for (const target of TARGETS) {
+    const proof = await runConformance(target.harness());
+    console.log(`checks run for ${proof.capabilityId}: ${proof.checks.length}`);
+    if (!proof.passed) {
+      console.error('the suite did not pass; refusing to record any proof:');
+      for (const check of proof.checks.filter((result) => !result.passed)) {
+        console.error(`  - ${check.name}: ${check.detail ?? 'no detail'}`);
+      }
+      return 1;
     }
-    return 1;
+    proofs.push({ target, proof });
   }
 
-  let entry: { conformance?: unknown; [key: string]: unknown };
-  try {
-    entry = JSON.parse(readFileSync(ENTRY, 'utf8')) as typeof entry;
-  } catch (error) {
-    console.error(
-      `could not read ${ENTRY}: ${error instanceof Error ? error.message : String(error)}`,
+  for (const { target, proof } of proofs) {
+    let entry: { conformance?: unknown; [key: string]: unknown };
+    try {
+      entry = JSON.parse(readFileSync(target.entry, 'utf8')) as typeof entry;
+    } catch (error) {
+      console.error(
+        `could not read ${target.entry}: ${error instanceof Error ? error.message : String(error)}`,
+      );
+      return 2;
+    }
+
+    const previous = entry.conformance as { ranAt?: string } | undefined;
+    entry.conformance = proof;
+    writeFileSync(target.entry, `${JSON.stringify(entry, null, 2)}\n`, 'utf8');
+
+    console.log(
+      `recorded proof for ${proof.capabilityId}/${proof.providerId}@${proof.connectorVersion} at ${proof.ranAt}` +
+        (previous?.ranAt ? ` (replacing ${previous.ranAt})` : ''),
     );
-    return 2;
   }
 
-  const previous = entry.conformance as { ranAt?: string } | undefined;
-  entry.conformance = proof;
-  writeFileSync(ENTRY, `${JSON.stringify(entry, null, 2)}\n`, 'utf8');
-
-  console.log(
-    `recorded proof for ${proof.capabilityId}/${proof.providerId}@${proof.connectorVersion} at ${proof.ranAt}` +
-      (previous?.ranAt ? ` (replacing ${previous.ranAt})` : ''),
-  );
   return 0;
 }
 

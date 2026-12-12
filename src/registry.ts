@@ -141,19 +141,20 @@ export class CapabilityRegistry {
       );
     }
 
-    if (!entry.contractTest || entry.contractTest.trim().length === 0) {
+    // Type guards matter here: entries are JSON from disk, not typed callers.
+    if (typeof entry.contractTest !== 'string' || entry.contractTest.trim().length === 0) {
       issues.push('contractTest is required: a capability enters the registry with a test that proves it');
     }
 
     const { evidence, scan } = entry;
 
-    if (!evidence || !evidence.sourceUrl || evidence.sourceUrl.trim().length === 0) {
+    if (!evidence || typeof evidence.sourceUrl !== 'string' || evidence.sourceUrl.trim().length === 0) {
       issues.push('evidence.sourceUrl is required');
     }
-    if (!evidence || !evidence.retrievedAt || Number.isNaN(Date.parse(evidence.retrievedAt))) {
+    if (!evidence || typeof evidence.retrievedAt !== 'string' || Number.isNaN(Date.parse(evidence.retrievedAt))) {
       issues.push('evidence.retrievedAt must be an ISO timestamp');
     }
-    if (!evidence || !evidence.revision || evidence.revision.trim().length === 0) {
+    if (!evidence || typeof evidence.revision !== 'string' || evidence.revision.trim().length === 0) {
       issues.push('evidence.revision must name the commit, tag or API version examined');
     }
     if (!evidence || typeof evidence.sourceVerified !== 'boolean') {
@@ -166,7 +167,7 @@ export class CapabilityRegistry {
       if (scan.verdict === 'reject') {
         issues.push('scan verdict is reject: a rejected component cannot be registered');
       }
-      if (!scan.ruleSetVersion || scan.ruleSetVersion.trim().length === 0) {
+      if (typeof scan.ruleSetVersion !== 'string' || scan.ruleSetVersion.trim().length === 0) {
         issues.push('scan.ruleSetVersion is required so the verdict can be reproduced');
       }
       if (!scan.evidenceRefs || scan.evidenceRefs.length === 0) {
@@ -233,10 +234,13 @@ export class CapabilityRegistry {
       }
     }
 
-    if (entry.operations && !sameSet(entry.operations, descriptor.operations.map((op) => op.name))) {
+    if (
+      Array.isArray(entry.operations) &&
+      !sameSet(entry.operations, descriptor.operations.map((op) => op.name))
+    ) {
       issues.push('entry.operations does not match the connector descriptor');
     }
-    if (entry.permissions && !sameSet(entry.permissions, descriptor.permissions)) {
+    if (Array.isArray(entry.permissions) && !sameSet(entry.permissions, descriptor.permissions)) {
       issues.push('entry.permissions does not match the connector descriptor');
     }
 
